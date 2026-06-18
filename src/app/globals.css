@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
+@theme {
+  /* Brand palette (PRD §9.1) */
+  --color-green-50: #e8f3ec;
+  --color-green-100: #c6e0cf;
+  --color-green-200: #8fc2a3;
+  --color-green-300: #54a173;
+  --color-green-400: #2a8050;
+  --color-green-500: #0b5c2e; /* Primary */
+  --color-green-600: #094d27;
+  --color-green-700: #073d1f;
+  --color-green-800: #052c16;
+  --color-green-900: #031d0e;
+
+  --color-orange-50: #fdf1e7;
+  --color-orange-100: #fbdcc1;
+  --color-orange-200: #f5b986; /* accent text on green-600 (AA) */
+  --color-orange-300: #f0934a; /* accent text on green-700/800 (AA) */
+  --color-orange-400: #b15014; /* Accent — darkened from brand #e87722 so
+                                  white text on it AND it as text on light
+                                  surfaces both meet WCAG AA (≥4.5:1) */
+  --color-orange-500: #9a4410; /* hover (darker than 400) */
+  --color-orange-600: #7e360a;
+  --color-orange-vivid: #e87722; /* original brand orange — decorative fills only */
+
+  --color-charcoal: #1a1a1a;
+  --color-ink: #14241a;
+  --color-muted: #6b6b6b;
+
+  /* Fonts (PRD §9.2) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), sans-serif;
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 32s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1a1a1a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Reveal-on-scroll utility (toggled via IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle textured pattern for brand bands */
+.bg-grid {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+::selection {
+  background: var(--color-orange-400);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-green-500);
+  border-radius: 999px;
 }
