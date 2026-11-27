@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { focusAreas, impactStats } from "@/lib/site";
-import { Section, Eyebrow, Button, PageHero } from "@/components/ui";
+import { Section, Eyebrow, Button, PhotoHero } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { Counter } from "@/components/Counter";
 import { FocusCard } from "@/components/FocusCard";
@@ -46,18 +46,59 @@ const programs = [
   },
 ];
 
+// Hero pillar strip. Ring colours follow the brand sample.
+const pillars = [
+  { lines: ["Leadership", "Development"], icon: Icon.summit, ring: "border-green-300" },
+  { lines: ["Good Governance", "& Civic Engagement"], icon: Icon.civic, ring: "border-leaf" },
+  { lines: ["Entrepreneurship", "& Innovation"], icon: Icon.bulbBright, ring: "border-orange-vivid" },
+  { lines: ["Community", "Development"], icon: Icon.community, ring: "border-green-300" },
+  { lines: ["Policy Advocacy", "& Research"], icon: Icon.docSearch, ring: "border-orange-vivid" },
+  { lines: ["Pan-African", "Collaboration"], icon: Icon.africa, ring: "border-leaf" },
+];
+
 export default function OurWorkPage() {
   return (
     <>
-      <PageHero
+      <PhotoHero
+        image="/images/our-work-panel.jpg"
+        imagePosition="60% center"
         eyebrow="Our Work"
-        title="Six pillars. One transformed continent."
-        subtitle="From grassroots community projects to continental policy advocacy, our work equips young Africans to lead change where it matters most."
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Our Work", href: "/our-work" },
         ]}
-      />
+        title={
+          <>
+            <span className="lg:block">Six pillars. One</span>{" "}
+            <span className="lg:block">transformed continent.</span>
+          </>
+        }
+        subtitle="From grassroots community projects to continental policy advocacy, our work equips young Africans to lead change where it matters most."
+      >
+        <ul
+          aria-label="Our six pillars"
+          className="mt-14 grid grid-cols-2 gap-y-10 sm:grid-cols-3 xl:grid-cols-6"
+        >
+          {pillars.map(({ lines, icon: PillarIcon, ring }, i) => (
+            <li
+              key={lines[0]}
+              className={`flex flex-col items-center px-3 text-center ${
+                i > 0 ? "xl:border-l xl:border-white/20" : ""
+              }`}
+            >
+              <span
+                className={`grid h-20 w-20 place-items-center rounded-full border-2 bg-green-950/40 backdrop-blur-sm [--icon-accent:var(--color-orange-vivid)] ${ring}`}
+              >
+                <PillarIcon strokeWidth={1.5} className="h-10 w-10 text-white" />
+              </span>
+              <p className="mt-4 font-medium leading-snug text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.6)]">
+                <span className="block">{lines[0]}</span>
+                <span className="block">{lines[1]}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </PhotoHero>
 
       {/* Focus areas */}
       <Section id="focus-areas" className="py-20 sm:py-24">

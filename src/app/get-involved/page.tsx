@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Section, Eyebrow, PageHero } from "@/components/ui";
+import { Section, Eyebrow, Button, PhotoHero, HeroHighlights } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icons";
 
@@ -41,20 +41,47 @@ const ways = [
   },
 ];
 
+// Hero highlights: what members get.
+const memberBenefits = [
+  { icon: Icon.group, desc: "Connect with a pan‑African network of leaders and changemakers" }, // non-breaking hyphen
+  { icon: Icon.cap, desc: "Access trainings, fellowships, resources and exclusive opportunities" },
+  { icon: Icon.megaphone, desc: "Engage in advocacy, policy dialogue and community initiatives" },
+  { icon: Icon.award, desc: "Gain recognition, build your leadership and create impact" },
+];
+
 export default function GetInvolvedPage() {
   return (
     <>
-      <PageHero
+      <PhotoHero
+        image="/images/get-involved-team.jpg"
+        imagePosition="center 35%"
         eyebrow="Get Involved"
-        title="Find your place in the movement."
-        subtitle="Whether you have time, skills, resources or simply passion — there's a meaningful way for you to drive change with us."
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Get Involved", href: "/get-involved" },
         ]}
-      />
+        title={
+          <>
+            <span className="lg:block">Find your place in</span>{" "}
+            <span className="lg:block">
+              the movement<span className="text-orange-vivid">.</span>
+            </span>
+          </>
+        }
+        subtitle="Whether you have time, skills, resources or simply passion — there's a meaningful way for you to drive change with us."
+      >
+        <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+          <Button href="/get-involved/member" variant="vivid" size="lg" withArrow>
+            Become a Member
+          </Button>
+          <Button href="#ways" variant="outlineLight" size="lg" withArrow>
+            Explore Opportunities
+          </Button>
+        </div>
+        <HeroHighlights items={memberBenefits} />
+      </PhotoHero>
 
-      <Section className="py-20 sm:py-24">
+      <Section id="ways" className="scroll-mt-20 py-20 sm:py-24">
         <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow>Ways to Engage</Eyebrow>
           <h2 className="mt-4 text-3xl font-extrabold text-charcoal sm:text-4xl">

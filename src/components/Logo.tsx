@@ -2,34 +2,50 @@ import Link from "next/link";
 import Image from "next/image";
 
 /**
- * Brand logo (public/logo.png). The mark is multi-colour on a transparent
- * background and is designed for light surfaces, so on dark backgrounds
- * (the transparent navbar over a hero, or the footer) we sit it on a white
- * rounded badge to preserve its colours and contrast.
+ * Brand lock-up: the emblem (public/logo-mark.png, cropped from the full
+ * logo) on a white circular badge, followed by the "YEGT / AFRICA" wordmark
+ * set as live text so it stays crisp at any size.
+ *
+ * - "light": white wordmark, for dark surfaces (transparent navbar over the
+ *   hero, footer).
+ * - "dark": green wordmark, for the white scrolled navbar.
  */
 export function Logo({ variant = "dark" }: { variant?: "dark" | "light" }) {
+  const light = variant === "light";
   return (
     <Link
       href="/"
       aria-label="YEGT Africa — home"
-      className="inline-flex items-center transition-transform hover:-translate-y-0.5"
+      className="group inline-flex shrink-0 items-center gap-3"
     >
-      <span
-        className={
-          variant === "light"
-            ? "inline-flex rounded-xl bg-white p-1.5 shadow-sm"
-            : "inline-flex"
-        }
-      >
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white shadow-lg shadow-black/25 ring-1 ring-black/5 transition-transform group-hover:-translate-y-0.5 sm:h-14 sm:w-14">
         <Image
-          src="/logo.png"
+          src="/logo-mark.png"
           alt=""
-          width={132}
-          height={143}
-          priority
+          width={256}
+          height={256}
+          preload
           sizes="56px"
-          className="h-11 w-auto sm:h-12"
+          className="h-[80%] w-[80%] object-contain"
         />
+      </span>
+      <span aria-hidden className="flex flex-col">
+        <span
+          className={`font-display text-[1.7rem] font-extrabold leading-none tracking-tight sm:text-[2rem] ${
+            light ? "text-white" : "text-green-700"
+          }`}
+        >
+          YEGT
+        </span>
+        <span
+          className={`mt-1 flex justify-between border-t pt-1 text-[0.6rem] font-semibold leading-none sm:text-[0.7rem] ${
+            light ? "border-white/60 text-white" : "border-green-200 text-green-600"
+          }`}
+        >
+          {"AFRICA".split("").map((c, i) => (
+            <span key={i}>{c}</span>
+          ))}
+        </span>
       </span>
     </Link>
   );

@@ -116,14 +116,51 @@ export const focusAreas = [
   },
 ] as const;
 
+/** Shown on the home page ("Who We Are") and the About page. */
+export const vision =
+  "A transformed Africa where young people are empowered, engaged, and leading good governance and sustainable development.";
+
+export const mission =
+  "To empower youth, promote good governance, and drive sustainable development through leadership, partnerships, innovation and advocacy across Africa.";
+
+/**
+ * `icon` keys into <Icon>. `accent: "all"` renders the whole icon in brand
+ * orange; otherwise only the icon's accent strokes are orange.
+ */
 export const coreValues = [
-  { title: "Integrity", desc: "We act with honesty and hold ourselves to the highest ethical standards." },
-  { title: "Inclusivity", desc: "Every young African has a seat at the table, regardless of background." },
-  { title: "Empowerment", desc: "We equip youth with the tools to lead and shape their future." },
-  { title: "Accountability", desc: "We are transparent and answerable for our actions and impact." },
-  { title: "Innovation", desc: "We embrace creative, forward-thinking solutions to old problems." },
-  { title: "Excellence", desc: "We pursue quality and lasting impact in everything we do." },
-];
+  {
+    title: "Integrity",
+    desc: "We uphold the highest ethical standards, transparency, and dependability in all our actions.",
+    icon: "shieldCheck",
+  },
+  {
+    title: "Leadership",
+    desc: "We inspire and develop young people to lead with courage, vision, and a deep sense of responsibility.",
+    icon: "leader",
+  },
+  {
+    title: "Accountability",
+    desc: "We take responsibility for our commitments and results, and we remain answerable to the people we serve.",
+    icon: "scale",
+    accent: "all",
+  },
+  {
+    title: "Innovation",
+    desc: "We embrace creativity and forward-thinking to solve challenges and design sustainable solutions for Africa's development.",
+    icon: "bulbBright",
+  },
+  {
+    title: "Inclusivity",
+    desc: "We value diversity, respect every voice, and create opportunities for all young African people regardless of background.",
+    icon: "groupAccent",
+  },
+  {
+    title: "Service",
+    desc: "We serve our communities with empathy, humility, and a passion to make a positive and lasting difference.",
+    icon: "handshake",
+    accent: "all",
+  },
+] as const;
 
 export const impactStats = [
   { value: "10,000+", label: "Young People Empowered" },
@@ -141,11 +178,14 @@ export type Article = {
   excerpt: string;
   readTime: string;
   body: string[];
+  /** Card photo (public path). Cards without one show a branded placeholder. */
+  image?: string;
 };
 
 export const articles: Article[] = [
   {
     slug: "youth-governance-summit-2026",
+    image: "/images/our-work-panel.jpg",
     title: "500 Young Leaders Convene at the Pan-African Youth Governance Summit",
     category: "Events",
     date: "2026-05-28",
@@ -161,6 +201,7 @@ export const articles: Article[] = [
   },
   {
     slug: "leadership-fellowship-cohort-3",
+    image: "/images/about-youth.jpg",
     title: "Announcing Cohort 3 of the YEGT Leadership Fellowship",
     category: "Programs",
     date: "2026-05-12",
@@ -176,6 +217,7 @@ export const articles: Article[] = [
   },
   {
     slug: "civic-tech-hackathon",
+    image: "/images/get-involved-team.jpg",
     title: "Young Innovators Build Tools for Transparent Local Government",
     category: "Innovation",
     date: "2026-04-30",
@@ -191,6 +233,7 @@ export const articles: Article[] = [
   },
   {
     slug: "partnership-with-development-bank",
+    image: "/images/hero-youth.jpg",
     title: "YEGT Africa Signs Landmark Partnership for Rural Youth Programs",
     category: "Partnerships",
     date: "2026-04-15",

@@ -12,6 +12,9 @@
   --color-green-700: #073d1f;
   --color-green-800: #052c16;
   --color-green-900: #031d0e;
+  --color-green-950: #022413; /* deep hero green (home header mock-up) */
+
+  --color-leaf: #84b819; /* logo's light green — decorative rings */
 
   --color-orange-50: #fdf1e7;
   --color-orange-100: #fbdcc1;
@@ -22,10 +25,13 @@
                                   surfaces both meet WCAG AA (≥4.5:1) */
   --color-orange-500: #9a4410; /* hover (darker than 400) */
   --color-orange-600: #7e360a;
-  --color-orange-vivid: #e87722; /* original brand orange — decorative fills only */
+  --color-orange-vivid: #f57a0a; /* logo flame orange — the single accent
+                                    used across the header & home hero */
+  --color-orange-vivid-dark: #dd6904; /* hover for vivid fills */
 
   --color-charcoal: #1a1a1a;
   --color-ink: #14241a;
+  --color-cream: #f5f4ee; /* card surface, About → Core Values */
   --color-muted: #6b6b6b;
 
   /* Fonts (PRD §9.2) */
@@ -35,6 +41,13 @@
   /* Animations */
   --animate-float: float 6s ease-in-out infinite;
   --animate-marquee: marquee 32s linear infinite;
+}
+
+/* `inline` makes `font-condensed` emit var(--font-oswald) directly on the
+   element. next/font defines --font-oswald on <body>, so a non-inline theme
+   variable (resolved on :root) would be invalid and fall back silently. */
+@theme inline {
+  --font-condensed: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
 }
 
 @keyframes float {

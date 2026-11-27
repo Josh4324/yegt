@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { articles } from "@/lib/site";
-import { Section, PageHero } from "@/components/ui";
+import { PhotoHero } from "@/components/ui";
 import { NewsList } from "@/components/NewsList";
 
 export const metadata: Metadata = {
@@ -11,19 +11,26 @@ export const metadata: Metadata = {
 
 export default function NewsPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="News & Stories"
-        title="The latest from the movement."
-        subtitle="Updates, stories and reflections from across our programs, events and the communities we serve."
-        breadcrumb={[
-          { label: "Home", href: "/" },
-          { label: "News & Stories", href: "/news" },
-        ]}
-      />
-      <Section className="py-16 sm:py-20">
-        <NewsList articles={articles} />
-      </Section>
-    </>
+    <PhotoHero
+      image="/images/news-speaker.jpg"
+      imagePosition="center 30%"
+      photoHeight="60rem"
+      eyebrow="News & Stories"
+      breadcrumb={[
+        { label: "Home", href: "/" },
+        { label: "News & Stories", href: "/news" },
+      ]}
+      title={
+        <>
+          <span className="lg:block">The latest from</span>{" "}
+          <span className="lg:block">
+            the movement<span className="text-orange-vivid">.</span>
+          </span>
+        </>
+      }
+      subtitle="Updates, stories and reflections from across our programs, events and the communities we serve."
+    >
+      <NewsList articles={articles} />
+    </PhotoHero>
   );
 }

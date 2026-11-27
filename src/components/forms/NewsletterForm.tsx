@@ -3,8 +3,11 @@
 import { useState, type FormEvent } from "react";
 import { Icon } from "../Icons";
 
-/** Newsletter signup with double opt-in messaging (PRD FR-05). */
-export function NewsletterForm() {
+/**
+ * Newsletter signup with double opt-in messaging (PRD FR-05).
+ * `stacked` puts the input above a full-width button, for narrow cards.
+ */
+export function NewsletterForm({ stacked = false }: { stacked?: boolean }) {
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">(
     "idle"
   );
@@ -45,22 +48,29 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={onSubmit} className="w-full">
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className={`flex flex-col gap-3 ${stacked ? "" : "sm:flex-row"}`}>
         <input type="text" name="_gotcha" tabIndex={-1} aria-hidden className="hidden" />
         <input
           type="email"
           name="email"
           required
-          placeholder="you@email.com"
+          placeholder={stacked ? "Your email address" : "you@email.com"}
           aria-label="Email address"
           className="w-full rounded-full border border-white/20 bg-white/10 px-5 py-3.5 text-white placeholder:text-green-100/50 outline-none focus:border-orange-300 focus:ring-2 focus:ring-orange-300/30"
         />
         <button
           type="submit"
           disabled={status === "loading"}
-          className="shrink-0 rounded-full bg-orange-400 px-7 py-3.5 font-bold text-white transition-colors hover:bg-orange-500 disabled:opacity-70"
+          className={`shrink-0 rounded-full px-7 py-3.5 font-bold text-white transition-colors disabled:opacity-70 ${
+            stacked
+              ? "group flex items-center justify-between bg-orange-vivid hover:bg-orange-vivid-dark"
+              : "bg-orange-400 hover:bg-orange-500"
+          }`}
         >
           {status === "loading" ? "…" : "Subscribe"}
+          {stacked && status !== "loading" && (
+            <Icon.arrow className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+          )}
         </button>
       </div>
       {status === "error" && (

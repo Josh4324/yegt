@@ -50,16 +50,16 @@ export function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <Logo variant={light ? "light" : "dark"} />
 
         {/* Desktop nav */}
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center lg:flex xl:gap-1">
           {nav.map((item) => (
             <li key={item.href} className="group relative">
               <Link
                 href={item.href}
-                className={`flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`relative flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold transition-colors xl:px-4 ${
                   light
                     ? isActive(item.href)
                       ? "text-white"
@@ -72,6 +72,12 @@ export function Navbar() {
                 {item.label}
                 {item.children && (
                   <Icon.chevron className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
+                )}
+                {isActive(item.href) && (
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-2.5 -bottom-0.5 h-0.5 rounded-full bg-orange-vivid xl:inset-x-4"
+                  />
                 )}
               </Link>
               {item.children && (
@@ -104,7 +110,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/get-involved/member"
-            className="hidden rounded-full bg-orange-400 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-orange-400/25 transition-all hover:bg-orange-500 hover:-translate-y-0.5 sm:inline-flex"
+            className="hidden shrink-0 rounded-full bg-orange-vivid px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-orange-vivid/30 transition-all hover:bg-orange-vivid-dark hover:-translate-y-0.5 sm:inline-flex"
           >
             Join the Movement
           </Link>
@@ -132,9 +138,9 @@ export function Navbar() {
 
       {/* Mobile sheet */}
       <div
-        className={`fixed inset-x-0 top-[68px] z-40 origin-top overflow-y-auto bg-white px-5 pb-10 pt-2 transition-all duration-300 lg:hidden ${
+        className={`fixed inset-x-0 top-[72px] z-40 origin-top overflow-y-auto bg-white px-5 pb-10 pt-2 transition-all duration-300 sm:top-[80px] lg:hidden ${
           mobileOpen
-            ? "max-h-[calc(100vh-68px)] opacity-100"
+            ? "max-h-[calc(100vh-72px)] opacity-100 sm:max-h-[calc(100vh-80px)]"
             : "pointer-events-none max-h-0 opacity-0"
         }`}
       >
@@ -186,7 +192,7 @@ export function Navbar() {
         </ul>
         <Link
           href="/get-involved/member"
-          className="mt-5 flex w-full items-center justify-center rounded-full bg-orange-400 px-5 py-3.5 text-base font-bold text-white shadow-lg"
+          className="mt-5 flex w-full items-center justify-center rounded-full bg-orange-vivid px-5 py-3.5 text-base font-bold text-white shadow-lg hover:bg-orange-vivid-dark"
         >
           Join the Movement
         </Link>

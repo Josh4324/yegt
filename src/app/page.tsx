@@ -1,7 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
-import { focusAreas, impactStats, articles, site } from "@/lib/site";
-import { Section, Eyebrow, Button } from "@/components/ui";
+import { focusAreas, impactStats, articles, site, vision, mission } from "@/lib/site";
+import { Section, Eyebrow, Button, PhotoBackdrop } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { Counter } from "@/components/Counter";
 import { FocusCard } from "@/components/FocusCard";
@@ -22,67 +21,72 @@ export default function HomePage() {
 }
 
 /* ---------------- Hero (PRD §6.2.1) ---------------- */
+const heroPillars = [
+  { label: "Youth Led", icon: Icon.group },
+  { label: "Impact Driven", icon: Icon.target },
+  { label: "Africa Focused", icon: Icon.africa },
+];
+
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-green-700 pt-28 text-white sm:pt-32">
-      <div className="bg-grid absolute inset-0 opacity-50" aria-hidden />
-      <div className="absolute -left-24 top-10 h-80 w-80 rounded-full bg-green-400/30 blur-3xl" aria-hidden />
-      <div className="absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-orange-400/20 blur-3xl" aria-hidden />
+    <section className="relative isolate overflow-hidden bg-green-950 text-white">
+      <PhotoBackdrop src="/images/hero-youth.jpg" position="center 35%" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-10 sm:px-8 lg:grid-cols-2 lg:pb-28">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-green-50">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-orange-400" />
-            {site.pill}
-          </span>
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl">
-            Empowering Youth.{" "}
-            <span className="text-orange-300">Transforming</span> Governance.
-            Building Africa.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-green-50/90">
-            We are a youth-led, Pan-African movement equipping a generation of
-            responsible young leaders to drive ethical leadership, democratic
-            governance, innovation and sustainable development across the
-            continent.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href="/get-involved/member" variant="accent" size="lg" withArrow>
-              Join the Movement
-            </Button>
-            <Button href="/about" variant="light" size="lg">
-              Learn More
-            </Button>
-          </div>
+      <div className="mx-auto max-w-7xl px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:pb-28 lg:pt-44">
+        {/* On phones the last pillar wraps to a centred second line, so its
+            leading dot is hidden there to avoid a line starting with a dot. */}
+        <ul className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-2xl border border-white/30 bg-green-950/30 px-4 py-2.5 backdrop-blur-sm sm:justify-start sm:gap-x-4 sm:rounded-full sm:px-5">
+          {heroPillars.map(({ label, icon: PillarIcon }, i) => (
+            <li key={label} className="flex items-center gap-x-3 sm:gap-x-4">
+              {i > 0 && (
+                <span
+                  aria-hidden
+                  className={`h-1.5 w-1.5 rounded-full bg-orange-vivid ${
+                    i === heroPillars.length - 1 ? "hidden sm:block" : ""
+                  }`}
+                />
+              )}
+              <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide sm:text-sm">
+                <PillarIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+                {label}
+              </span>
+            </li>
+          ))}
+        </ul>
 
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-8">
-            {impactStats.slice(0, 3).map((s) => (
-              <div key={s.label}>
-                <dt className="text-2xl font-extrabold text-orange-300 sm:text-3xl">
-                  <Counter value={s.value} />
-                </dt>
-                <dd className="mt-1 text-xs leading-tight text-green-100/80">
-                  {s.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <h1 className="mt-7 text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-[3.4rem] xl:text-6xl">
+          <span className="block">Empowering Youth.</span>
+          <span className="block">Transforming Governance.</span>
+          <span className="block text-orange-vivid">Building Africa.</span>
+        </h1>
 
-        {/* Hero illustration: youths + torch + Africa silhouette */}
-        <div className="relative hidden lg:block">
-          <HeroArt />
+        <span aria-hidden className="mt-7 block h-1 w-16 rounded-full bg-orange-vivid" />
+
+        <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/85">
+          We are a youth-led Pan-African organization empowering young people
+          to become ethical leaders, active citizens, and change-makers driving
+          good governance, innovation, and sustainable development across
+          Africa.
+        </p>
+
+        <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+          <Button href="/get-involved/member" variant="vivid" size="lg" withArrow>
+            Join the Movement
+          </Button>
+          <Button href="/about" variant="outlineLight" size="lg" withArrow>
+            Learn More
+          </Button>
         </div>
       </div>
 
       {/* Scrolling marquee of focus keywords */}
-      <div className="relative border-t border-white/10 bg-green-800/60 py-4">
+      <div className="relative border-t border-white/10 bg-black/20 py-4">
         <div className="flex overflow-hidden">
           <div className="flex shrink-0 animate-[marquee_32s_linear_infinite] items-center gap-10 whitespace-nowrap pr-10 text-sm font-semibold uppercase tracking-widest text-green-100/60">
             {[...marqueeWords, ...marqueeWords].map((w, i) => (
               <span key={i} className="flex items-center gap-10">
                 {w}
-                <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-orange-vivid" />
               </span>
             ))}
           </div>
@@ -102,38 +106,6 @@ const marqueeWords = [
   "Community",
   "Pan-African",
 ];
-
-function HeroArt() {
-  return (
-    <div className="relative mx-auto aspect-square max-w-md">
-      <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-green-500 to-green-600 shadow-2xl" />
-      <div className="bg-grid absolute inset-0 rounded-[2.5rem] opacity-40" />
-      {/* Africa silhouette (CC0, public/africa.png) */}
-      <div className="absolute inset-0 grid place-items-center p-9" aria-hidden>
-        <Image
-          src="/africa.png"
-          alt=""
-          width={719}
-          height={728}
-          className="h-full w-auto opacity-20"
-        />
-      </div>
-      {/* Torch icon, floating */}
-      <div className="absolute left-1/2 top-1/2 grid h-28 w-28 -translate-x-1/2 -translate-y-1/2 animate-[float_6s_ease-in-out_infinite] place-items-center rounded-full bg-white text-orange-400 shadow-2xl">
-        <Icon.torch className="h-14 w-14" />
-      </div>
-      {/* Floating stat chips */}
-      <div className="absolute -left-6 top-12 rounded-2xl bg-white p-4 shadow-xl">
-        <p className="text-2xl font-extrabold text-green-600">150+</p>
-        <p className="text-xs text-muted">Communities</p>
-      </div>
-      <div className="absolute -right-6 bottom-16 rounded-2xl bg-orange-400 p-4 text-white shadow-xl">
-        <p className="text-2xl font-extrabold">18</p>
-        <p className="text-xs text-orange-50">Countries</p>
-      </div>
-    </div>
-  );
-}
 
 /* ---------------- Who We Are (PRD §6.2.1) ---------------- */
 function WhoWeAre() {
@@ -170,10 +142,7 @@ function WhoWeAre() {
                 <Icon.globe className="h-6 w-6" />
               </span>
               <h3 className="mt-4 text-xl font-bold text-charcoal">Our Vision</h3>
-              <p className="mt-2 text-muted">
-                A transformed Africa where young people are empowered, engaged,
-                and leading sustainable governance and development.
-              </p>
+              <p className="mt-2 text-muted">{vision}</p>
             </div>
           </Reveal>
           <Reveal delay={160}>
@@ -182,11 +151,7 @@ function WhoWeAre() {
                 <Icon.torch className="h-6 w-6" />
               </span>
               <h3 className="mt-4 text-xl font-bold text-charcoal">Our Mission</h3>
-              <p className="mt-2 text-muted">
-                To empower youth, promote good governance, and drive sustainable
-                development through leadership, partnerships, innovation and
-                advocacy across Africa.
-              </p>
+              <p className="mt-2 text-muted">{mission}</p>
             </div>
           </Reveal>
         </div>

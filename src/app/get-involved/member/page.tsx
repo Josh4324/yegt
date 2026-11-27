@@ -25,7 +25,7 @@ export default function MemberPage() {
       <PageHero
         eyebrow="Become a Member"
         title="Join the movement. Free, open and for you."
-        subtitle="Membership is open to any young African aged 18–35 who believes in ethical leadership and good governance. There's no cost — just commitment."
+        subtitle="Membership is open to any young African and any person who shares YEGT Africa's vision. There is no fee — only a genuine commitment to creating lasting impact."
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Get Involved", href: "/get-involved" },
@@ -53,8 +53,9 @@ export default function MemberPage() {
             <div className="mt-8 rounded-2xl bg-green-50 p-6">
               <p className="font-bold text-green-700">Eligibility</p>
               <p className="mt-1 text-sm text-muted">
-                Young Africans aged 18–35, on the continent or in the diaspora,
-                committed to leadership, governance and community impact.
+                Young Africans on the continent and in the diaspora, committed
+                to ethical leadership, good governance, and sustainable
+                development.
               </p>
             </div>
           </Reveal>
