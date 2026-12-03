@@ -3,6 +3,7 @@ import Image from "next/image";
 import { coreValues, team, board, site, vision, mission } from "@/lib/site";
 import { Section, Eyebrow, Button, PhotoHero, HeroHighlights } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
+import { TeamCard } from "@/components/TeamCard";
 import { Icon } from "@/components/Icons";
 
 export const metadata: Metadata = {
@@ -213,18 +214,8 @@ export default function AboutPage() {
           </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((m, i) => (
-              <Reveal key={m.name} delay={(i % 3) * 80}>
-                <div className="group rounded-2xl border border-green-100 bg-white p-6 text-center transition-shadow hover:shadow-lg">
-                  <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-green-500 to-green-700 text-2xl font-extrabold text-white">
-                    {m.initials}
-                  </div>
-                  <h3 className="mt-4 text-lg font-bold text-charcoal">{m.name}</h3>
-                  <p className="text-sm font-medium text-orange-400">{m.role}</p>
-                  <p className="mt-3 text-sm text-muted">
-                    Committed to youth empowerment and governance transformation
-                    across the continent.
-                  </p>
-                </div>
+              <Reveal key={m.name} delay={(i % 3) * 80} className="h-full">
+                <TeamCard member={m} />
               </Reveal>
             ))}
           </div>

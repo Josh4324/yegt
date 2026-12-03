@@ -118,6 +118,12 @@ h6 {
   background-size: 22px 22px;
 }
 
+/* Keep the page still behind an open modal (e.g. leadership bios) */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 ::selection {
   background: var(--color-orange-400);
   color: white;

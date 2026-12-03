@@ -327,13 +327,93 @@ export const events: EventItem[] = [
   },
 ];
 
-export const team = [
-  { name: "Adaeze Okonkwo", role: "Executive Director", initials: "AO" },
-  { name: "Kwame Mensah", role: "Director of Programs", initials: "KM" },
-  { name: "Fatima Bello", role: "Head of Partnerships", initials: "FB" },
-  { name: "David Otieno", role: "Innovation Lead", initials: "DO" },
-  { name: "Amina Sani", role: "Advocacy & Policy Lead", initials: "AS" },
-  { name: "Thabo Nkosi", role: "Community Engagement Lead", initials: "TN" },
+export type TeamMember = {
+  name: string;
+  role: string;
+  initials: string;
+  /** Full biography, one entry per paragraph. The first doubles as the card intro. */
+  bio: string[];
+  /** Headshot (public path, e.g. "/images/team/name.jpg"). Initials show without one. */
+  photo?: string;
+};
+
+export const team: TeamMember[] = [
+  {
+    name: "Emmanuel Babatunde",
+    role: "Founder/President",
+    initials: "EB",
+    photo: "/images/team/emmanuel-babatunde.jpg",
+    bio: [
+      "Emmanuel Babatunde is an Environmental Management professional with experience in administrative and organisational management, and a development-oriented leader and youth governance advocate with a longstanding commitment to youth empowerment, leadership development, civic engagement and sustainable development.",
+      "His leadership journey began through student unionism, where he developed an early appreciation for representation, collective responsibility, advocacy and the importance of young people in shaping decisions that affect their communities. His commitment to youth development subsequently earned him opportunities to serve in various leadership capacities, including Vice President of the Congress of Nigeria Youth, North Central Zone, Nigeria and National Secretary of the Nigerian Youth and Student Coalition. He also served as one of the promoters of the Nigerian Youth Empowerment Project in 2021. These experiences contributed significantly to his understanding of youth mobilisation, institutional engagement, leadership development and collaborative action.",
+      "Emmanuel brings an interdisciplinary perspective to development, recognising the connections between effective governance, environmental sustainability, social inclusion and economic progress. He is particularly interested in advancing practical approaches to sustainable development that create opportunities for young people while strengthening institutions and communities.",
+      "As the Founder/President of YEGT Africa, he provides strategic leadership and direction towards building an institution that empowers young people, promotes good governance and advances sustainable development across Africa.",
+      "His motivation for establishing YEGT Africa stems from the conviction that Africa's sustainable transformation requires more than the potential of its young population; it requires deliberate investment in their leadership capacity, meaningful participation in governance, access to opportunities and the platforms necessary to translate ideas into measurable impact. He believes that young people should not merely be regarded as beneficiaries of development but recognised as active contributors, partners and leaders in shaping Africa's future.",
+      "Through YEGT Africa, Emmanuel is committed to building strategic partnerships, strengthening youth leadership and civic participation, promoting innovation and supporting initiatives that contribute to accountable governance, inclusive development and a more sustainable African continent.",
+      "His leadership philosophy is anchored in the belief that empowering young people today is fundamental to building stronger institutions, responsible leadership and a transformed Africa tomorrow.",
+    ],
+  },
+  {
+    name: "Chinelo Obiekwe",
+    role: "Secretary General",
+    initials: "CO",
+    photo: "/images/team/chinelo-obiekwe.jpg",
+    bio: [
+      "Chinelo Obiekwe is a legal practitioner with five years of post-qualification experience in corporate and commercial law, regulatory compliance, corporate governance, data protection and legal advisory. She holds an LL.B. from the University of Nigeria, Enugu Campus, and a Barrister-at-Law (B.L.) qualification from the Nigerian Law School. She is also a Certified Data Protection Officer.",
+      "As Secretary General of YEGT Africa, Chinelo provides executive and administrative leadership, coordinates the organisation's secretariat and supports the effective implementation of its strategic objectives. She plays an important role in strengthening the organisation's institutional governance, administrative processes, operational effectiveness and strategic partnerships.",
+      "Through her professional expertise and responsibilities, she contributes to promoting sound institutional practices, accountability and organisational effectiveness in furtherance of YEGT Africa's mission to empower young people, promote good governance and advance sustainable development across Africa.",
+    ],
+  },
+  {
+    name: "Amos Watti",
+    role: "Director of Finance",
+    initials: "AW",
+    photo: "/images/team/amos-watti.jpg",
+    bio: [
+      "Amos Watti is an accounting and finance professional with over 10 years of experience in financial management, accounting operations, financial control and technology-driven financial solutions. He brings a distinctive blend of financial expertise and technological innovation, with a strong interest in developing intelligent financial tools that enhance accuracy, efficiency, accountability and informed decision-making.",
+      "His professional experience spans financial reconciliation, cash management, investment accounting, financial reporting and audit trail management. He also specialises in developing technology-enabled financial solutions, including financial dashboards, investment tracking applications, automated reconciliation systems and AI-powered tools designed to improve financial operations and strengthen financial oversight.",
+      "At YEGT Africa, Amos serves as Director of Finance, providing leadership and oversight for the organisation's financial management, budgeting, accounting, compliance and financial reporting functions. He contributes to establishing sound financial management practices, strengthening internal controls and promoting transparency and accountability in the utilisation of organisational resources.",
+      "Through his combined expertise in finance and technology, he supports the development of efficient financial systems and data-driven approaches that enhance organisational effectiveness, responsible resource management and long-term institutional sustainability.",
+      "He is committed to promoting a culture of financial discipline, transparency and accountability, recognising that effective financial governance is fundamental to building credible institutions and sustaining meaningful development initiatives across Africa.",
+    ],
+  },
+  {
+    name: "Umoru Jafaru",
+    role: "Director, Environmental Sustainability and Climate Action",
+    initials: "UJ",
+    photo: "/images/team/umoru-jafaru.jpg",
+    bio: [
+      "Umoru Jafaru is an Environmental Management specialist, researcher and development advocate with interests in environmental sustainability, biodiversity conservation, ecological assessment and sustainable resource management. He brings knowledge and experience in environmental research, academic development, geospatial analysis and the application of scientific approaches to addressing contemporary environmental challenges.",
+      "His areas of expertise and research interest span environmental management, biodiversity conservation, wetland ecology, water quality assessment, waste management, environmental pollution and geospatial intelligence. He has contributed to scholarly publications and academic engagements focused on environmental sustainability, ecosystem management and conservation. His professional interests also include research, knowledge development, mentorship and the promotion of innovative approaches to sustainable development.",
+      "As Director of Environmental Sustainability and Climate Action at YEGT Africa, he provides strategic and technical direction towards advancing environmental sustainability initiatives, promoting environmental awareness and strengthening youth participation in climate action and environmental protection. He contributes to developing research-informed programmes, supporting environmental advocacy and promoting practical approaches to biodiversity conservation, sustainable resource management and community environmental resilience.",
+      "Through his role, Jafaru is committed to promoting environmental responsibility, encouraging youth-led environmental initiatives and advancing innovative solutions that contribute to a healthier, more sustainable and resilient African continent.",
+    ],
+  },
+  {
+    name: "Boluwatife Majoyeogbe",
+    role: "Director of Governance, Policy and Research",
+    initials: "BM",
+    photo: "/images/team/boluwatife-majoyeogbe.jpg",
+    bio: [
+      "Boluwatife is a legal practitioner and technology policy advocate with professional interests spanning legal practice, artificial intelligence governance, digital policy and technological innovation. His interests focus on the role of legal and regulatory frameworks in shaping the responsible development, deployment and governance of emerging technologies, particularly within the African context.",
+      "He has developed his understanding of artificial intelligence (AI) governance and technology policy through the AI Policy Program at the Center for AI and Digital Policy (CAIDP) and the AI Policy Research Fellowship at the Africa Strategic Policy and AI Resource Centre (Afri-Sparc). Through these engagements, he has contributed to policy discussions on responsible artificial intelligence, AI accountability, post-deployment monitoring and the challenges associated with emerging technologies.",
+      "His professional experience also includes providing legal and regulatory advisory support to startups and emerging businesses, with a focus on business structuring, regulatory compliance, risk management and data governance. He has equally been featured in public conversations on legal practice and issues affecting young legal professionals, with media features and interviews in media outlets like The Nation and News Central.",
+      "As Director of Governance, Policy and Research at YEGT Africa, Boluwatife provides strategic direction for the organisation's governance, policy and research initiatives. He contributes to advancing evidence-informed advocacy, strengthening institutional accountability, promoting civic participation and supporting constructive engagement with public policy issues. His interests in technology governance also bring an important dimension to YEGT Africa's work on innovation, digital inclusion and the responsible application of emerging technologies.",
+      "He is committed to promoting accountable governance, strengthening youth participation in policy processes and advancing research-driven solutions to Africa's evolving governance and development challenges.",
+    ],
+  },
+  {
+    name: "Vine Chukwuma",
+    role: "Director of Administration and Human Resources",
+    initials: "VC",
+    photo: "/images/team/vine-chukwuma.jpg",
+    bio: [
+      "Vine Chukwuma provides leadership and coordination for the administrative and human resource functions of YEGT Africa, supporting the development of effective organisational systems, internal coordination and a productive working environment. Her role focuses on strengthening the administrative structures and people-management practices required for the organisation's effective operation and institutional growth.",
+      "Her portfolio encompasses organisational administration, human resource coordination, personnel and volunteer engagement, internal communication, records management and operational support. She contributes to the development of administrative procedures, promotes effective coordination across departments and supports the establishment of systems that encourage professionalism, accountability and organisational efficiency.",
+      "As Director of Administration and Human Resources, Vine is responsible for supporting the organisation's internal operations, coordinating administrative processes and strengthening its approach to team development and human resource management. She also works with other members of the Senior Management Team to promote effective collaboration, organisational discipline and a positive working culture.",
+      "Vine is committed to fostering a well-coordinated, people-centred and accountable institution where individuals are empowered and supported to contribute meaningfully to YEGT Africa's mission of empowering youth, transforming governance and advancing sustainable development across Africa.",
+    ],
+  },
 ];
 
 export const board = [
